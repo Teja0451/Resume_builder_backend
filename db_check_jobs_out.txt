@@ -1,0 +1,9 @@
+Checking users_jobs...
+ID: c8da02f0-312d-404a-ae47-2339d16b078b, Has Text: False, Has Embedding: False
+ID: 562af1d2-3288-43e9-98ad-a575f6e90f73, Has Text: False, Has Embedding: False
+ID: abef9fd0-171d-40b8-b97a-ea21c99275a8, Has Text: False, Has Embedding: False
+
+Checking latest jobs_resumes status...
+{'doc_id': '680c5e8d-1d6e-4850-a25f-cd25e1a0c66f', 'status': 'failed'}
+{'doc_id': 'f4ce8bfc-f71a-4168-9d97-43fd796f996d', 'status': 'failed'}
+{'doc_id': '06eb5260-f9f0-4d33-a2fe-253abed08f59', 'status': 'failed'}

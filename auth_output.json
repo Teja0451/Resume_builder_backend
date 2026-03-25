@@ -1,0 +1,9 @@
+Attempting signup for: tester_1774344337@demo.com
+Status: 200
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0ZjM1Y2JkMy04MTgyLTRmZTMtOWYwOC04YjZjMDdhYjUwMDciLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzc0MzQ3OTQxLCJpYXQiOjE3NzQzNDQzNDEsImVtYWlsIjoidGVzdGVyXzE3NzQzNDQzMzdAZGVtby5jb20iLCJwaG9uZSI6IiIsImFwcF9tZXRhZGF0YSI6eyJwcm92aWRlciI6ImVtYWlsIiwicHJvdmlkZXJzIjpbImVtYWlsIl19LCJ1c2VyX21ldGFkYXRhIjp7ImVtYWlsX3ZlcmlmaWVkIjp0cnVlLCJyb2xlIjoic2Vla2VyIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoicGFzc3dvcmQiLCJ0aW1lc3RhbXAiOjE3NzQzNDQzNDF9XSwic2Vzc2lvbl9pZCI6ImU2ODYyZGIzLTVkNmQtNDM5Yi1iNjJjLWQwMzQ3ZTMzMzYyZCIsImlzX2Fub255bW91cyI6ZmFsc2V9.KNBGclN805f9gkoRdtpyFx_fFk5cmK-eL61l4-sy6rA",
+  "refresh_token": "rbrgzxo6e3ns",
+  "user_id": "4f35cbd3-8182-4fe3-9f08-8b6c07ab5007",
+  "email": "tester_1774344337@demo.com",
+  "role": "seeker"
+}

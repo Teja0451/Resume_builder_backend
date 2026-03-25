@@ -15,13 +15,11 @@ from app.adapters.document_adapter import DocumentAdapter
 from app.adapters.openai_adapter import OpenAIAdapter
 from app.adapters.openai_embedding import OpenAIEmbeddingAdapter
 from app.adapters.supabase_adapter import SupabaseAdapter
-from app.adapters.supabase_storage_adapter import SupabaseStorageAdapter
 from app.config import settings
 from app.ports.ai_port import AIPort
 from app.ports.database_port import DatabasePort
 from app.ports.document_port import DocumentPort
 from app.ports.embedding_port import EmbeddingPort
-from app.ports.storage_port import StoragePort
 
 
 # ── Singletons (cached) ──────────────────────────────────────
@@ -49,11 +47,6 @@ def _get_supabase_adapter() -> SupabaseAdapter:
 
 
 @lru_cache(maxsize=1)
-def _get_storage_adapter() -> SupabaseStorageAdapter:
-    return SupabaseStorageAdapter(client=_get_supabase_client())
-
-
-@lru_cache(maxsize=1)
 def _get_document_adapter() -> DocumentAdapter:
     return DocumentAdapter()
 
@@ -74,11 +67,6 @@ def get_embedding_service() -> EmbeddingPort:
 def get_db() -> DatabasePort:
     """Inject the database adapter."""
     return _get_supabase_adapter()
-
-
-def get_storage() -> StoragePort:
-    """Inject the file storage adapter."""
-    return _get_storage_adapter()
 
 
 def get_document_parser() -> DocumentPort:

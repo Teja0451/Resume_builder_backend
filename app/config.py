@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     # ── Database & Celery ─────────────────────────────────────
     database_url: str = "postgresql://postgres:postgres@localhost:5432/jobs_db"
     celery_broker_url: str = "redis://localhost:6379/0"
+    celery_result_backend: str = "redis://localhost:6379/0"
 
 
 # Singleton — import this wherever config is needed
