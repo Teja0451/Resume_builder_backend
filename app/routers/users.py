@@ -44,3 +44,38 @@ async def get_my_profile(
 ):
     """Return the authenticated user's profile."""
     return UserProfile(**current_user)
+
+
+@router.post("/resume", response_model=ResumeUploadResponse)
+async def upload_resume(
+    file: UploadFile,
+    current_user: dict[str, Any] = Depends(get_current_user),
+    db: DatabasePort = Depends(get_db),
+    doc_parser: DocumentPort = Depends(get_document_parser),
+    embeddings: EmbeddingPort = Depends(get_embedding_service),
+):
+    """
+    Parse an uploaded resume file and update the user's profile
+    with the extracted text and embeddings.
+    """
+    ext = _get_extension(file.filename)
+    user_svc = UserService(db=db, doc_parser=doc_parser, embeddings=embeddings)
+    
+    try:
+        file_bytes = await file.read()
+        char_count = await user_svc.process_resume(
+            user_id=current_user["id"],
+            file_bytes=file_bytes,
+            file_name=file.filename or "resume.pdf",
+            content_type=file.content_type or "application/octet-stream",
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Failed to process resume: {type(exc).__name__}: {str(exc)}"
+        )
+
+    return ResumeUploadResponse(
+        message=f"Resume uploaded and analyzed successfully ({char_count} chars)",
+        characters_extracted=char_count,
+    )

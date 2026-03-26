@@ -16,13 +16,13 @@ class Settings(BaseSettings):
     )
 
     # ── Supabase ──────────────────────────────────────────────
-    supabase_url: str
-    supabase_key: str                # anon key (client-facing)
-    supabase_service_role_key: str   # service role key (bypasses RLS)
-    supabase_jwt_secret: str
+    supabase_url: str = "http://placeholder_url"
+    supabase_key: str = "placeholder_key"                # anon key (client-facing)
+    supabase_service_role_key: str = "placeholder_key"   # service role key (bypasses RLS)
+    supabase_jwt_secret: str = "placeholder_secret"
 
     # ── OpenAI ────────────────────────────────────────────────
-    openai_api_key: str
+    openai_api_key: str = "placeholder_key"
 
     # ── App ───────────────────────────────────────────────────
     app_name: str = "jobs.ottobon.cloud"

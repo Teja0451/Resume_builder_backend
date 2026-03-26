@@ -18,7 +18,7 @@ from app.adapters.resume_ai_adapter import ResumeAIAdapter
 from app.config import settings
 from app.dependencies import get_db
 from app.ports.database_port import DatabasePort
-from app.services.secure_auth_service import get_current_user_secure
+from app.services.auth_service import get_current_user
 from app.utils.document_utils import generate_docx_from_markdown
 
 logger = logging.getLogger(__name__)
@@ -59,7 +59,7 @@ def _sanitize_filename(name: str) -> str:
 @router.post("/{job_id}/tailor")
 async def tailor_resume_secure(
     job_id: str,
-    current_user: dict[str, Any] = Depends(get_current_user_secure),
+    current_user: dict[str, Any] = Depends(get_current_user),
     db: DatabasePort = Depends(get_db),
 ):
     """
@@ -90,9 +90,11 @@ async def tailor_resume_secure(
     # 3. Call enhanced AI adapter
     ai = _get_resume_ai()
     try:
-        tailored_markdown = await ai.tailor_resume(
+        tailoring_result = await ai.tailor_resume(
             resume_text=user["resume_text"],
             job_description=job["description_raw"],
+            job_title=job.get("title"),
+            company_name=job.get("company_name"),
         )
     except Exception as exc:
         logger.error(f"Resume tailoring failed for job {job_id}: {exc}")
@@ -101,7 +103,7 @@ async def tailor_resume_secure(
             detail=f"Resume tailoring failed: {type(exc).__name__}",
         )
 
-    return {"tailored_resume": tailored_markdown}
+    return tailoring_result
 
 
 @router.post("/download")
